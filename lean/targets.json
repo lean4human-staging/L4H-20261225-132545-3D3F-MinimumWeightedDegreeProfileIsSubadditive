@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "144ff25d2286e13d6e96ef58d553db5511f3171b251d626a888f1c2d49f06739",
-      "source": {
-        "revision": "8c0a39e8eab279c0289d38c8c7d176e5bdb78195",
-        "path": "README.md",
-        "sha256": "4b4cc7374dfc573322f9559d674a5d0bf71184d802c341a9459caf3498fcaa6c",
-        "authors": [
-          "nauxuyuh"
-        ],
-        "locator": "Mathematics Stack Exchange 5085273, revision 2, 24 July 2025, definition and question at the start, conjecture at the end.",
-        "prior_credit": "nauxuyuh posed the matrix inequality and reported the cases where the second parameter is one or both parameters equal two. The post cites a limit in a paper by Józef Siciak as motivation. The question here concerns only the finite inequality. No priority claim is made."
-      },
       "reading": {
         "en": {
           "statement": "For $j\\in E\\subseteq V$ put $d_E(j)=\\sum_{i\\in E}a_{ij}$. For $1\\le k\\le m+n$ define $w_k=\\max_{E\\subseteq V,\\ |E|=k+1}\\min_{j\\in E}d_E(j)$. Must $w_{m+n}\\le w_m+w_n$ hold for every such weighting?",
@@ -35,7 +23,43 @@
           "title": "指定顶点数下最大最小加权度的次可加性",
           "value": "固定顶点数后，能把最小加权度提高到多少？加入一个顶点可能使已有顶点的加权度降低。猜想仍用两个较小规模上的最优值，给出全图最小加权度的上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The smallest parameters m=n=1 give three vertices and subsets of size two. Equality occurs for any constant off-diagonal weight, including a negative one. At the upper index the subset symbol must allow equality with the whole index set.",
+        "correspondence": {
+          "conclusion": "At k=m+n only the full set qualifies. The asserted inequality therefore asks for at least one vertex whose full column sum is at most w_m+w_n.",
+          "correspondence": "Each relevant family of subsets is finite and nonempty. Each subset has a vertex attaining the minimum. The first threshold premise says precisely w_m ≤ s and the second says w_n ≤ t. The original inequality implies the conclusion for all such bounds. Conversely instantiate the bounds with w_m and w_n to recover the original inequality.",
+          "definitions": "A column sum in E adds a i j over i in E for a fixed j in E. For each k the profile w_k maximizes the smallest such sum over subsets of exactly k+1 indices. An undirected edge with a real weight specifies the two symmetric entries. The diagonal contributes zero.",
+          "hypotheses": "Both integers are positive. The matrix is symmetric with zero diagonal. Entries off the diagonal can be any real numbers. Both the English and the Chinese versions allow negative weights.",
+          "reviewer": "site-review-JakA_6svv8p0d7tqblOB4Zn_OGq0QJ4HFU3kDq3I9u4",
+          "scope": "The question concerns every finite matrix of the given size. The two special cases are included. The motivating limit and any proposed connection with convergence are outside the question being formalized.",
+          "source_statement": "In the opening definition and the next sentence of revision 2, nauxuyuh asks whether the minimum column sum on the full index set is at most the sum of the two optimal minimum column sums on sets of sizes m+1 and n+1. The last paragraph explicitly calls this a conjecture."
+        },
+        "dependencies": "Target imports Mathlib. Solution imports Target. The argument uses a maximum over powersetCard, a finite sum over a set and its complement, symmetry, the zero diagonal, and real linear arithmetic.",
+        "domains": "Fin (m+n+1) indexes exactly the integers from zero through m+n. Finsets represent subsets without repetition. The bounds and all matrix entries, sums and extrema are real.",
+        "evidence": {
+          "audit_sha256": "37ada58dc1723df4f3e9b8dd0c763d4e3d04c37585333e484f21ee1cc3855450",
+          "owner_pull_request": 1,
+          "proposal_sha256": "43f8f088a7a8c27b5e7af5eb7c73217f09ad1421d74d4624f5d3a8113a0051ef"
+        },
+        "nonvacuity": "For every positive pair m,n there are subsets of both required sizes. The zero matrix with s=t=0 satisfies both premises and gives equality. For every allowed matrix the finite maxima themselves give admissible thresholds.",
+        "preparer": "site-publication-8c0a39e8eab279c0289d38c8c7d176e5bdb78195",
+        "reviewer": "site-review-JakA_6svv8p0d7tqblOB4Zn_OGq0QJ4HFU3kDq3I9u4",
+        "source_sha256": "4b4cc7374dfc573322f9559d674a5d0bf71184d802c341a9459caf3498fcaa6c",
+        "target_digest": "144ff25d2286e13d6e96ef58d553db5511f3171b251d626a888f1c2d49f06739"
+      },
+      "source": {
+        "authors": [
+          "nauxuyuh"
+        ],
+        "locator": "Mathematics Stack Exchange 5085273, revision 2, 24 July 2025, definition and question at the start, conjecture at the end.",
+        "path": "README.md",
+        "prior_credit": "nauxuyuh posed the matrix inequality and reported the cases where the second parameter is one or both parameters equal two. The post cites a limit in a paper by Józef Siciak as motivation. The question here concerns only the finite inequality. No priority claim is made.",
+        "revision": "8c0a39e8eab279c0289d38c8c7d176e5bdb78195",
+        "sha256": "4b4cc7374dfc573322f9559d674a5d0bf71184d802c341a9459caf3498fcaa6c"
+      },
+      "state": "ready",
+      "target_digest": "144ff25d2286e13d6e96ef58d553db5511f3171b251d626a888f1c2d49f06739"
     }
   }
 }
