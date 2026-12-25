@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $j\\in E\\subseteq V$ put $d_E(j)=\\sum_{i\\in E}a_{ij}$. For $1\\le k\\le m+n$ define $w_k=\\max_{E\\subseteq V,\\ |E|=k+1}\\min_{j\\in E}d_E(j)$. Must $w_{m+n}\\le w_m+w_n$ hold for every such weighting?",
+      "id": "weighted-degree-subadditivity",
+      "lean_fragment": "∀ (m n : ℕ), 0 < m → 0 < n →\n  ∀ (a : Fin (m + n + 1) → Fin (m + n + 1) → ℝ),\n    (∀ i j, a i j = a j i) →\n    (∀ i, a i i = 0) →\n    ∀ (s t : ℝ),\n      (∀ E : Finset (Fin (m + n + 1)), E.card = m + 1 →\n        ∃ j ∈ E, (∑ i ∈ E, a i j) ≤ s) →\n      (∀ E : Finset (Fin (m + n + 1)), E.card = n + 1 →\n        ∃ j ∈ E, (∑ i ∈ E, a i j) ≤ t) →\n      ∃ j : Fin (m + n + 1), (∑ i, a i j) ≤ s + t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8c0a39e8eab279c0289d38c8c7d176e5bdb78195",
+  "reading": {
+    "en": {
+      "contribution": "The formulation replaces the two maxima by arbitrary upper bounds. The proof chooses a set of the first prescribed size that minimizes the weight of edges crossing to its complement. After removing one vertex, it compares two ways to fill the vacant place. This applies a graph partition argument to the finite matrix question.",
+      "credit": "In revision 2 of Mathematics Stack Exchange question 5085273, nauxuyuh asks the general question and reports two special cases, when the second parameter is one and when both parameters are two. A limit studied by Józef Siciak motivates the question. The post is licensed under CC BY-SA 4.0.",
+      "motivation": "Adding a vertex can lower a weighted degree when an edge has negative weight. Can the best minimum degrees at two smaller sizes still bound the minimum degree of the whole graph?",
+      "statement": "For $j\\in E\\subseteq V$ put $d_E(j)=\\sum_{i\\in E}a_{ij}$. For $1\\le k\\le m+n$ define $w_k=\\max_{E\\subseteq V,\\ |E|=k+1}\\min_{j\\in E}d_E(j)$. Must $w_{m+n}\\le w_m+w_n$ hold for every such weighting?",
+      "title": "Subadditivity of the largest minimum weighted degree at prescribed orders"
+    },
+    "zh": {
+      "contribution": "形式化把两个最大值改写为任意上界。证明在第一种指定大小的顶点集中，选取一个到补集的跨边权值之和最小的集合。移走一个顶点后，比较两种补回顶点的方案，从而用图划分方法回答这个有限矩阵问题。",
+      "credit": "nauxuyuh 在 Mathematics Stack Exchange 第 5085273 题的第二版中提出一般问题，并说明自己已处理第二个参数为一、两个参数都为二这两种情形。问题的动机来自 Józef Siciak 研究的一个极限。原帖采用 CC BY-SA 4.0 许可。",
+      "motivation": "边权可以是负数，所以多加入一个顶点，原有顶点的加权度反而可能降低。在两个较小规模上各自能达到的最大最小加权度，合起来还能给出全图最小加权度的上界吗？",
+      "statement": "对 $j\\in E\\subseteq V$，记 $d_E(j)=\\sum_{i\\in E}a_{ij}$。对 $1\\le k\\le m+n$，定义 $w_k=\\max_{E\\subseteq V,\\ |E|=k+1}\\min_{j\\in E}d_E(j)$。是否对每种赋权都有 $w_{m+n}\\le w_m+w_n$？",
+      "title": "指定顶点数下最大最小加权度的次可加性"
+    }
+  },
+  "repository": "lean4human-staging/L4H-20261225-132545-3D3F-MinimumWeightedDegreeProfileIsSubadditive",
+  "review_scope": {
+    "boundary_cases": "The smallest parameters m=n=1 give three vertices and subsets of size two. Equality occurs for any constant off-diagonal weight, including a negative one. At the upper index the subset symbol must allow equality with the whole index set.",
+    "correspondence": {
+      "conclusion": "At k=m+n only the full set qualifies. The asserted inequality therefore asks for at least one vertex whose full column sum is at most w_m+w_n.",
+      "correspondence": "Each relevant family of subsets is finite and nonempty. Each subset has a vertex attaining the minimum. The first threshold premise says precisely w_m ≤ s and the second says w_n ≤ t. The original inequality implies the conclusion for all such bounds. Conversely instantiate the bounds with w_m and w_n to recover the original inequality.",
+      "definitions": "A column sum in E adds a i j over i in E for a fixed j in E. For each k the profile w_k maximizes the smallest such sum over subsets of exactly k+1 indices. An undirected edge with a real weight specifies the two symmetric entries. The diagonal contributes zero.",
+      "hypotheses": "Both integers are positive. The matrix is symmetric with zero diagonal. Entries off the diagonal can be any real numbers. Both the English and the Chinese versions allow negative weights.",
+      "reviewer": "site-review-JakA_6svv8p0d7tqblOB4Zn_OGq0QJ4HFU3kDq3I9u4",
+      "scope": "The question concerns every finite matrix of the given size. The two special cases are included. The motivating limit and any proposed connection with convergence are outside the question being formalized.",
+      "source_statement": "In the opening definition and the next sentence of revision 2, nauxuyuh asks whether the minimum column sum on the full index set is at most the sum of the two optimal minimum column sums on sets of sizes m+1 and n+1. The last paragraph explicitly calls this a conjecture."
+    },
+    "dependencies": "Target imports Mathlib. Solution imports Target. The argument uses a maximum over powersetCard, a finite sum over a set and its complement, symmetry, the zero diagonal, and real linear arithmetic.",
+    "domains": "Fin (m+n+1) indexes exactly the integers from zero through m+n. Finsets represent subsets without repetition. The bounds and all matrix entries, sums and extrema are real.",
+    "nonvacuity": "For every positive pair m,n there are subsets of both required sizes. The zero matrix with s=t=0 satisfies both premises and gives equality. For every allowed matrix the finite maxima themselves give admissible thresholds.",
+    "preparer": "site-publication-8c0a39e8eab279c0289d38c8c7d176e5bdb78195",
+    "reviewer": "site-review-JakA_6svv8p0d7tqblOB4Zn_OGq0QJ4HFU3kDq3I9u4",
+    "source_sha256": "4b4cc7374dfc573322f9559d674a5d0bf71184d802c341a9459caf3498fcaa6c",
+    "target_digest": "144ff25d2286e13d6e96ef58d553db5511f3171b251d626a888f1c2d49f06739"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "nauxuyuh"
+    ],
+    "locator": "Mathematics Stack Exchange 5085273, revision 2, 24 July 2025, definition and question at the start, conjecture at the end.",
+    "path": "README.md",
+    "prior_credit": "nauxuyuh posed the matrix inequality and reported the cases where the second parameter is one or both parameters equal two. The post cites a limit in a paper by Józef Siciak as motivation. The question here concerns only the finite inequality. No priority claim is made.",
+    "revision": "8c0a39e8eab279c0289d38c8c7d176e5bdb78195",
+    "sha256": "4b4cc7374dfc573322f9559d674a5d0bf71184d802c341a9459caf3498fcaa6c"
+  },
+  "source_digest": "4b4cc7374dfc573322f9559d674a5d0bf71184d802c341a9459caf3498fcaa6c",
+  "sources": {
+    "README.md": {
+      "sha256": "4b4cc7374dfc573322f9559d674a5d0bf71184d802c341a9459caf3498fcaa6c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ), 0 < m → 0 < n →\n  ∀ (a : Fin (m + n + 1) → Fin (m + n + 1) → ℝ),\n    (∀ i j, a i j = a j i) →\n    (∀ i, a i i = 0) →\n    ∀ (s t : ℝ),\n      (∀ E : Finset (Fin (m + n + 1)), E.card = m + 1 →\n        ∃ j ∈ E, (∑ i ∈ E, a i j) ≤ s) →\n      (∀ E : Finset (Fin (m + n + 1)), E.card = n + 1 →\n        ∃ j ∈ E, (∑ i ∈ E, a i j) ≤ t) →\n      ∃ j : Fin (m + n + 1), (∑ i, a i j) ≤ s + t\n",
+    "state": "preparing",
+    "target_digest": "144ff25d2286e13d6e96ef58d553db5511f3171b251d626a888f1c2d49f06739"
+  },
+  "target_id": "proposition"
+}

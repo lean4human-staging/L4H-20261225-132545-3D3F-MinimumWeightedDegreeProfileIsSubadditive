@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Removing x from the chosen set leaves m vertices, so its complement has n+1 vertices and contains x. The second choice y may equal x. Both insertions and the comparison remain valid in that case, including at m=n=1. No division or strict positivity of any weight is used.",
+      "clause": "weighted-degree-subadditivity",
+      "conclusion": "Write d(x) for the full column sum. An existential witness with d(x) ≤ s+t is equivalent to w_{m+n} ≤ s+t. Taking the two exact maxima as bounds yields the original claim. In the other direction monotonicity of addition gives the threshold claim from that inequality.",
+      "definitions": "The inner sum has the column index j fixed and ranges over every i in E. The existential choice of j realizes a minimum at most the threshold. The universal choice of E bounds the maximum over all qualifying sets. Allowing the whole vertex set is forced by the term w_{m+n}.",
+      "dependencies": "PartitionScore.value equals minus the cut weight. Inserting z into D changes the score by twice its degree in D minus its full degree. The maximum on sets of size m+1 compares inserting y with reinserting x. Splitting the full degree of y over D and its complement gives d(x)+d(y) ≤ 2s+2t, so at least one witness satisfies the bound.",
+      "hypotheses": "The Lean symmetry and zero diagonal conditions match the matrix in revision 2 and both graph descriptions. There is no sign, distinctness of weights or ordering restriction. The upper bounds introduce no restriction on the input matrix because its two profile values always qualify.",
+      "nonvacuity": "For off-diagonal entries all equal to minus one, any k+1 vertices have internal degrees equal to minus k. The bounds s=-m and t=-n are admissible and the full degree is exactly their sum. This checks a signed instance where the upper bounds are both negative.",
+      "quantifiers": "The outer binders cover every positive m and n and every real matrix on Fin (m+n+1). For each pair of real upper bounds, each set of the indicated size must admit its own vertex. The final witness can depend on the bounds and matrix.",
+      "scope_and_credit": "The original conjecture is due to nauxuyuh, who reports the cases n=1 and m=n=2. Siciak (1964), formula (1.15), supplies motivation. Related partition scores appear in Ban, arXiv:1702.00205v1, and Schweser and Stiebitz, arXiv:1703.08502v2, equations (2.1) and (2.2). The review supports the stated finite conjecture and makes no claim of priority.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "43f8f088a7a8c27b5e7af5eb7c73217f09ad1421d74d4624f5d3a8113a0051ef",
+  "repository": "lean4human-staging/L4H-20261225-132545-3D3F-MinimumWeightedDegreeProfileIsSubadditive",
+  "reviewer_operation": "site-review-JakA_6svv8p0d7tqblOB4Zn_OGq0QJ4HFU3kDq3I9u4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The single clause includes the degree definition, the exact subset sizes and the full inequality. The preceding bilingual assumptions give the positive parameters and the real symmetric matrix with zero diagonal. The first author revision used the same index twice. The corrected second revision minimizes over j and sums over i, exactly as in the target. Every finite minimum and maximum exists, so the two implications between the threshold formulation and the original question hold for all admitted matrices. Neither the reported special cases nor the motivating limit imposes a further condition.",
+  "source_digest": "4b4cc7374dfc573322f9559d674a5d0bf71184d802c341a9459caf3498fcaa6c",
+  "target_id": "proposition"
+}
