@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human-staging/L4H-20261225-132545-3D3F-MinimumWeightedDegreeProfileIsSubadditive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "144ff25d2286e13d6e96ef58d553db5511f3171b251d626a888f1c2d49f06739",
+      "source": {
+        "revision": "8c0a39e8eab279c0289d38c8c7d176e5bdb78195",
+        "path": "README.md",
+        "sha256": "4b4cc7374dfc573322f9559d674a5d0bf71184d802c341a9459caf3498fcaa6c",
+        "authors": [
+          "nauxuyuh"
+        ],
+        "locator": "Mathematics Stack Exchange 5085273, revision 2, 24 July 2025, definition and question at the start, conjecture at the end.",
+        "prior_credit": "nauxuyuh posed the matrix inequality and reported the cases where the second parameter is one or both parameters equal two. The post cites a limit in a paper by Józef Siciak as motivation. The question here concerns only the finite inequality. No priority claim is made."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $j\\in E\\subseteq V$ put $d_E(j)=\\sum_{i\\in E}a_{ij}$. For $1\\le k\\le m+n$ define $w_k=\\max_{E\\subseteq V,\\ |E|=k+1}\\min_{j\\in E}d_E(j)$. Must $w_{m+n}\\le w_m+w_n$ hold for every such weighting?",
+          "title": "Subadditivity of the largest minimum weighted degree at prescribed orders",
+          "value": "Among vertex sets of a fixed size, how large can the smallest weighted degree be? The conjecture links two smaller sizes to the minimum degree of the whole graph, even when adding a vertex can decrease a degree."
+        },
+        "zh": {
+          "statement": "对 $j\\in E\\subseteq V$，记 $d_E(j)=\\sum_{i\\in E}a_{ij}$。对 $1\\le k\\le m+n$，定义 $w_k=\\max_{E\\subseteq V,\\ |E|=k+1}\\min_{j\\in E}d_E(j)$。是否对每种赋权都有 $w_{m+n}\\le w_m+w_n$？",
+          "title": "指定顶点数下最大最小加权度的次可加性",
+          "value": "固定顶点数后，能把最小加权度提高到多少？加入一个顶点可能使已有顶点的加权度降低。猜想仍用两个较小规模上的最优值，给出全图最小加权度的上界。"
+        }
+      }
+    }
+  }
 }
